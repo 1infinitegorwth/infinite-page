@@ -1,0 +1,15 @@
+/tienda/ / 301
+/carrito/ / 301
+/finalizar-compra/ / 301
+/mi-cuenta/ / 301
+/wishlist/ / 301
+/wishlist-2/ / 301
+/coming-soon/ / 301
+/business-strategy/ / 301
+/feed/ / 301
+/comments/feed/ / 301
+/en/feed/ /en/ 301
+/en/comments/feed/ /en/ 301
+/wp-admin/* / 301
+/wp-login.php / 301
+/wp-content/* / 301
