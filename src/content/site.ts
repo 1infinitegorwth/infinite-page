@@ -8,6 +8,7 @@ export const routes = {
   contact: { es: "/contactanos/", en: "/en/contact-us/" },
   privacy: { es: "/politica-de-privacidad/", en: "/en/privacy-policy/" },
   terms: { es: "/terminos-y-condiciones/", en: "/en/terms-and-conditions/" },
+  clients: { es: "/area-clientes/", en: "/client-area/" },
 } as const;
 
 export type RouteKey = keyof typeof routes;
@@ -44,7 +45,7 @@ export const network = [
 ];
 
 const es = {
-  nav: { home: "Home", services: "Nuestros servicios", network: "Nuestra red", about: "Sobre nosotros", contact: "Contáctanos", menu: "Menú", close: "Cerrar" },
+  nav: { home: "Home", services: "Nuestros servicios", network: "Nuestra red", about: "Sobre nosotros", contact: "Contáctanos", clients: "Área de clientes", menu: "Menú", close: "Cerrar" },
   meta: {
     home: { title: "Infinite Growth Agency | Soluciones publicitarias 360º", description: "Colectivo internacional de agencias especializadas en marketing digital, relaciones públicas, publicidad exterior y medición publicitaria." },
     services: { title: "Nuestros servicios", description: "Redes sociales, programática, SEM, SEO, relaciones públicas, influencers, publicidad exterior y analítica bajo un mismo punto de contacto." },
@@ -53,6 +54,19 @@ const es = {
     contact: { title: "Contáctanos", description: "Habla con Infinite Growth Agency. Oficinas en Nueva York, Buenos Aires, Barcelona y Seúl." },
     privacy: { title: "Política de privacidad", description: "Política de privacidad de Infinite Growth Agency." },
     terms: { title: "Términos y condiciones", description: "Términos y condiciones de uso de infinitegrowthagency.com." },
+    clients: { title: "Área de clientes", description: "Acceso privado para clientes de Infinite Growth Agency." },
+  },
+  clientArea: {
+    title: "Área de clientes",
+    lead: "Accede a tus campañas, informes y documentación.",
+    user: "Usuario o e-mail",
+    password: "Contraseña",
+    remember: "Recordarme",
+    submit: "Acceder",
+    checking: "Verificando…",
+    invalid: "Usuario o contraseña incorrectos. Si no recuerdas tus credenciales, contacta con tu gestor de cuenta.",
+    noSignup: "El acceso es solo por invitación. Las credenciales las facilita tu gestor de cuenta.",
+    secure: "Conexión cifrada",
   },
   hero: { line1: "Impulsando negocios", line2a: "hacia", line2b: "el futuro", scroll: "Scroll" },
   intro: {
@@ -159,7 +173,7 @@ const es = {
 export type Dict = typeof es;
 
 const en: Dict = {
-  nav: { home: "Home", services: "Our services", network: "Our network", about: "About us", contact: "Contact us", menu: "Menu", close: "Close" },
+  nav: { home: "Home", services: "Our services", network: "Our network", about: "About us", contact: "Contact us", clients: "Client area", menu: "Menu", close: "Close" },
   meta: {
     home: { title: "Infinite Growth Agency | 360º advertising solutions", description: "An international collective of agencies specialised in digital marketing, public relations, out of home and advertising measurement." },
     services: { title: "Our services", description: "Social media, programmatic, SEM, SEO, PR, influencers, out of home and analytics through a single point of contact." },
@@ -168,6 +182,19 @@ const en: Dict = {
     contact: { title: "Contact us", description: "Talk to Infinite Growth Agency. Offices in New York, Buenos Aires, Barcelona and Seoul." },
     privacy: { title: "Privacy policy", description: "Infinite Growth Agency privacy policy." },
     terms: { title: "Terms and conditions", description: "Terms and conditions of use of infinitegrowthagency.com." },
+    clients: { title: "Client area", description: "Private access for Infinite Growth Agency clients." },
+  },
+  clientArea: {
+    title: "Client area",
+    lead: "Access your campaigns, reports and documentation.",
+    user: "Username or e-mail",
+    password: "Password",
+    remember: "Remember me",
+    submit: "Sign in",
+    checking: "Verifying…",
+    invalid: "Incorrect username or password. If you do not remember your credentials, please contact your account manager.",
+    noSignup: "Access is by invitation only. Credentials are provided by your account manager.",
+    secure: "Encrypted connection",
   },
   hero: { line1: "Driving businesses", line2a: "towards", line2b: "the future", scroll: "Scroll" },
   intro: {

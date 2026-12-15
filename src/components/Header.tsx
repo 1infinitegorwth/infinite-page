@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { dict, routes, type Locale, type RouteKey } from "@/content/site";
 
-type NavKey = "home" | "services" | "network" | "about" | "contact";
+type NavKey = "home" | "services" | "network" | "about" | "contact" | "clients";
 const navKeys: NavKey[] = ["home", "services", "network", "about"];
 
 function counterpart(pathname: string, locale: Locale) {
@@ -48,6 +48,10 @@ export default function Header({ locale }: { locale: Locale }) {
               {t[k]}
             </Link>
           ))}
+          <Link href={routes.clients[locale]} className="inline-flex items-center gap-2 text-sm text-white/80 transition hover:text-white">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 018 0v4" /></svg>
+            {t.clients}
+          </Link>
           <Link href={routes.contact[locale]} className="rounded-full bg-white/15 px-5 py-2.5 text-sm text-white transition hover:bg-white hover:text-ink">
             {t.contact} ↗
           </Link>
@@ -66,7 +70,7 @@ export default function Header({ locale }: { locale: Locale }) {
 
       {open && (
         <nav id="mobile-nav" aria-label="Móvil" className="container-x flex flex-col gap-1 pb-8 pt-4 lg:hidden">
-          {[...navKeys, "contact" as NavKey].map((k) => (
+          {[...navKeys, "contact" as NavKey, "clients" as NavKey].map((k) => (
             <Link key={k} href={routes[k][locale]} className="py-3 text-2xl text-white">{t[k]}</Link>
           ))}
           <Link href={counterpart(pathname, locale)} className="pt-4 text-sm tracking-widest text-mist">{locale === "es" ? "English" : "Español"}</Link>
