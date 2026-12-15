@@ -14,11 +14,13 @@ export default function Services({ locale }: { locale: Locale }) {
           <Reveal><p className="max-w-2xl text-xl text-slate">{t.services.text}</p></Reveal>
           <ul className="mt-16 grid border-l border-t border-fog sm:grid-cols-2 lg:grid-cols-3">
             {t.services.items.map((s, i) => (
-              <li key={s.title} className="border-b border-r border-fog bg-white">
-                <Reveal delay={(i % 3) * 0.08} className="h-full p-8">
-                  <Image src={`/img/services-icon-${i + 1}.png`} alt="" width={56} height={56} className="h-14 w-auto" />
-                  <h2 className="mt-6 text-xl">{s.title}</h2>
-                  <p className="mt-2 text-slate">{s.text}</p>
+              <li key={s.title} className="group relative overflow-hidden border-b border-r border-fog bg-white transition-colors duration-500 hover:bg-ink">
+                <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-mist transition-transform duration-500 group-hover:scale-x-100" />
+                <Reveal delay={(i % 3) * 0.08} className="flex h-full min-h-72 flex-col justify-end p-8 lg:p-10">
+                  <span className="absolute right-8 top-8 text-xs text-slate group-hover:text-mist">{String(i + 1).padStart(2, "0")}</span>
+                  <Image src={`/img/services-icon-${i + 1}.png`} alt="" width={64} height={64} className="size-16 object-contain object-left transition duration-500 group-hover:-translate-y-2 group-hover:invert" />
+                  <h2 className="mt-8 text-2xl transition-colors duration-500 group-hover:text-white">{s.title}</h2>
+                  <p className="mt-3 text-slate transition-colors duration-500 group-hover:text-white/80">{s.text}</p>
                 </Reveal>
               </li>
             ))}

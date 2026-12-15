@@ -28,11 +28,11 @@ export default function About({ locale }: { locale: Locale }) {
           <div className="mt-16 grid gap-8 md:grid-cols-3">
             {t.values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.1}>
-                <div className="relative aspect-[3/4] overflow-hidden">
-                  <Image src={valueImgs[i]} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover opacity-70" />
+                <div className="group relative aspect-[3/4] overflow-hidden">
+                  <Image src={valueImgs[i]} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover opacity-60 transition duration-700 group-hover:scale-105 group-hover:opacity-90" />
                   <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink via-ink/40 to-transparent p-8">
                     <h3 className="text-2xl">{v.title}</h3>
-                    <p className="mt-2 text-white/75">{v.text}</p>
+                    <p className="mt-2 max-h-0 overflow-hidden text-white/80 opacity-0 transition-all duration-500 group-hover:max-h-40 group-hover:opacity-100 max-md:max-h-40 max-md:opacity-100">{v.text}</p>
                   </div>
                 </div>
               </Reveal>
