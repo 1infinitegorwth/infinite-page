@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CONTACT_EMAIL, dict, routes, type Locale } from "@/content/site";
 
 // Web3Forms: la clave pública se genera en web3forms.com con el email de destino.
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "6c19bc7b-70af-4de4-97b4-4b8e2bc63eb5";
 
 type Status = "idle" | "sending" | "ok" | "error";
 

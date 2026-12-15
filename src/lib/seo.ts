@@ -43,7 +43,7 @@ export function orgJsonLd() {
     address: [
       { "@type": "PostalAddress", streetAddress: "442 5th Avenue", addressLocality: "New York", postalCode: "10018", addressCountry: "US" },
       { "@type": "PostalAddress", streetAddress: "Plaza del Libertador 8620", addressLocality: "Buenos Aires", addressCountry: "AR" },
-      { "@type": "PostalAddress", streetAddress: "Paseo de Gracia 21", addressLocality: "Barcelona", postalCode: "08007", addressCountry: "ES" },
+      { "@type": "PostalAddress", streetAddress: "Avenida Diagonal 640, Alta Diagonal, 6º A", addressLocality: "Barcelona", postalCode: "08017", addressCountry: "ES" },
       { "@type": "PostalAddress", streetAddress: "Autoway Tower", addressLocality: "Seoul", postalCode: "06182", addressCountry: "KR" },
     ],
   };

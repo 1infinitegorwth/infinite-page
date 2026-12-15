@@ -26,7 +26,7 @@ export const offices = [
   },
   {
     region: { es: "EUROPA", en: "EUROPE" },
-    address: { es: "Paseo de Gracia 21, 08007 Barcelona, España", en: "Paseo de Gracia 21, 08007 Barcelona, Spain" },
+    address: { es: "Avenida Diagonal 640, Alta Diagonal, 6º A, 08017 Barcelona, España", en: "Avenida Diagonal 640, Alta Diagonal, 6º A, 08017 Barcelona, Spain" },
   },
   {
     region: { es: "ASIA", en: "ASIA" },
