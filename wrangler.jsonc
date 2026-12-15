@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "infinite-page",
+  "compatibility_date": "2025-09-01",
+  // Web estática: Cloudflare sirve la carpeta generada por `npm run build`.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

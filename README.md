@@ -25,7 +25,12 @@ npm run build    # genera /out
 Envío por email con Web3Forms (sin backend). Crear la clave en web3forms.com con el email de destino
 La clave pública está en `src/components/ContactForm.tsx` y se puede sobrescribir con `NEXT_PUBLIC_WEB3FORMS_KEY`.
 
-## Despliegue (Cloudflare Pages)
+## Despliegue (Cloudflare)
+
+El proyecto está creado como Worker con assets estáticos: `wrangler.jsonc` publica la carpeta `out`.
+Deploy command: `npx wrangler deploy`. Plan de migración en `docs/MIGRACION.md`.
+
+Alternativa con Pages:
 
 Workers & Pages → Create → Pages → Connect to Git → `infinite-page`.
 - Framework preset: Next.js (Static HTML Export)
