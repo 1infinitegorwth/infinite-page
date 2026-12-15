@@ -9,7 +9,7 @@ export function pageMetadata(locale: Locale, key: RouteKey): Metadata {
     description: m.description,
     alternates: {
       canonical: url,
-      languages: { es: routes[key].es, en: routes[key].en, "x-default": routes[key].es },
+      languages: { es: routes[key].es, en: routes[key].en, "x-default": routes[key].en },
     },
     openGraph: {
       title: m.title,

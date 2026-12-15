@@ -10,6 +10,11 @@ export default function HeroParticles({ className }: { className?: string }) {
     const ctx = canvas.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, raf = 0, visible = true;
+    const mouse = { x: -9999, y: -9999 };
+    const onMove = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
+    const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const N = 1400;
@@ -19,6 +24,7 @@ export default function HeroParticles({ className }: { className?: string }) {
       off: (Math.random() - 0.5) * (Math.random() < 0.85 ? 0.06 : 0.22),
       size: Math.random() < 0.92 ? 0.6 + Math.random() * 0.9 : 1.6 + Math.random() * 1.4,
       a: 0.15 + Math.random() * 0.55,
+      dx: 0, dy: 0,
     }));
 
     const point = (t: number, off: number) => {
@@ -54,7 +60,12 @@ export default function HeroParticles({ className }: { className?: string }) {
 
       for (const p of parts) {
         if (!reduce) p.t += p.speed;
-        const [x, y] = point(p.t, p.off);
+        const [bx, by] = point(p.t, p.off);
+        // repulsión suave del cursor
+        const mx = bx + p.dx - mouse.x, my = by + p.dy - mouse.y, dist = Math.hypot(mx, my), R = 140;
+        if (dist < R && dist > 0) { const f = (1 - dist / R) * 6; p.dx += (mx / dist) * f; p.dy += (my / dist) * f; }
+        p.dx *= 0.92; p.dy *= 0.92;
+        const x = bx + p.dx, y = by + p.dy;
         ctx.fillStyle = `rgba(200,214,218,${p.a * 0.75})`;
         ctx.beginPath();
         ctx.arc(x, y, p.size, 0, Math.PI * 2);
@@ -73,7 +84,7 @@ export default function HeroParticles({ className }: { className?: string }) {
       if (visible && !reduce) raf = requestAnimationFrame(draw);
     });
     io.observe(canvas);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); };
   }, []);
 
   return <canvas ref={ref} className={className} aria-hidden="true" />;

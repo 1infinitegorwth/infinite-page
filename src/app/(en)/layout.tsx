@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Shell from "@/components/Shell";
 import { rootMetadata } from "@/lib/seo";
-import "../../globals.css";
+import "../globals.css";
 
 export const metadata: Metadata = rootMetadata();
 

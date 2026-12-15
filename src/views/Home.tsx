@@ -7,6 +7,11 @@ import ProcessScroll from "@/components/ProcessScroll";
 import Testimonials from "@/components/Testimonials";
 import Gallery from "@/components/Gallery";
 import ContactForm from "@/components/ContactForm";
+import SplitReveal from "@/components/SplitReveal";
+import ScrollText from "@/components/ScrollText";
+import Magnetic from "@/components/Magnetic";
+import BigMarquee from "@/components/BigMarquee";
+import HeroFade from "@/components/HeroFade";
 import { dict, routes, type Locale } from "@/content/site";
 
 export default function Home({ locale }: { locale: Locale }) {
@@ -17,22 +22,28 @@ export default function Home({ locale }: { locale: Locale }) {
       <section className="relative overflow-hidden bg-ink text-white">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_55%,rgba(175,193,197,0.10),transparent_60%)]" />
         <HeroParticles className="pointer-events-none absolute -right-[20%] top-1/2 h-[80vh] w-[120%] -translate-y-1/3 sm:right-0 sm:w-[78%]" />
-        <div className="container-x relative flex min-h-[100svh] flex-col justify-end pb-20 pt-40">
-          <Reveal>
-            <p className="eyebrow text-mist">Infinite Growth Agency</p>
-            <h1 className="mt-6 text-5xl font-light leading-[1.02] tracking-tight sm:text-7xl lg:text-[7.5rem]">
-              <span className="block text-mist">{t.hero.line1}</span>
-              <span className="block"><span className="text-slate">{t.hero.line2a}</span> {t.hero.line2b}</span>
-            </h1>
-          </Reveal>
+        <HeroFade className="container-x relative flex min-h-[100svh] flex-col justify-end pb-20 pt-40">
+          <Reveal><p className="eyebrow text-mist">Infinite Growth Agency</p></Reveal>
+          <h1 className="mt-6 text-5xl font-light leading-[1.02] tracking-tight sm:text-7xl lg:text-[7.5rem]" aria-label={`${t.hero.line1} ${t.hero.line2a} ${t.hero.line2b}`}>
+            <SplitReveal text={t.hero.line1} className="block text-mist" delay={0.15} />
+            <span className="block">
+              <SplitReveal text={t.hero.line2a} className="text-slate" delay={0.45} />{" "}
+              <SplitReveal text={t.hero.line2b} delay={0.6} />
+            </span>
+          </h1>
           <div className="mt-14 flex flex-wrap items-center justify-between gap-6">
             <a href="#intro" className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-white/60 hover:text-white">
               <span className="grid h-12 w-7 place-items-start justify-center rounded-full border border-white/40 pt-2"><span className="h-2 w-px animate-bounce bg-white" /></span>
               {t.hero.scroll}
             </a>
-            <Link href={routes.contact[locale]} className="rounded-full bg-white px-7 py-3.5 text-sm text-ink transition hover:bg-mist">{t.nav.contact} ↗</Link>
+            <Magnetic>
+              <Link href={routes.contact[locale]} className="group relative inline-flex overflow-hidden rounded-full bg-white px-8 py-4 text-sm text-ink">
+                <span className="absolute inset-0 translate-y-full rounded-full bg-mist transition-transform duration-500 group-hover:translate-y-0" />
+                <span className="relative">{t.nav.contact} ↗</span>
+              </Link>
+            </Magnetic>
           </div>
-        </div>
+        </HeroFade>
       </section>
 
       {/* Intro */}
@@ -44,13 +55,15 @@ export default function Home({ locale }: { locale: Locale }) {
             <Link href={routes.services[locale]} className="link-arrow mt-8 text-sm">{t.intro.cta} ↗</Link>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="text-3xl font-light leading-snug sm:text-5xl">{t.intro.statement}</p>
+            <ScrollText text={t.intro.statement} className="text-3xl font-light leading-snug sm:text-5xl" />
             <p className="mt-8 text-2xl font-light leading-snug text-slate sm:text-4xl">{t.intro.statement2}</p>
           </Reveal>
         </div>
       </section>
 
       <Pillars locale={locale} />
+
+      <BigMarquee items={t.pillars.map((p) => p.title)} />
 
       <ProcessScroll title={t.process.title} steps={t.process.steps} />
 
@@ -76,7 +89,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <div className="container-x relative grid gap-12 lg:grid-cols-2">
           <div className="hidden lg:block" />
           <Reveal className="bg-paper/80 p-8 shadow-2xl shadow-ink/10 backdrop-blur-md sm:p-12">
-            <h2 className="text-4xl font-light sm:text-5xl">{t.contact.title}</h2>
+            <SplitReveal as="h2" text={t.contact.title} className="text-4xl font-light sm:text-5xl" />
             <p className="mb-10 mt-4 max-w-md text-slate">{t.footer.claim}</p>
             <ContactForm locale={locale} />
           </Reveal>

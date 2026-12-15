@@ -1,7 +1,7 @@
 export type Locale = "es" | "en";
 
 export const routes = {
-  home: { es: "/", en: "/en/" },
+  home: { es: "/es/", en: "/" },
   services: { es: "/nuestros-servicios/", en: "/en/our-services/" },
   network: { es: "/nuestra-red/", en: "/en/our-network/" },
   about: { es: "/sobre-nosotros/", en: "/en/about-us/" },
